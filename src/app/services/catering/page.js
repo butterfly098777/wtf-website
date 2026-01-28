@@ -47,7 +47,7 @@ function CateringPage() {
     { id: 2, name: "Wedding", slug: "wedding", image: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=400&h=400&fit=crop" },
     { id: 3, name: "Corporate", slug: "corporate", image: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=400&h=400&fit=crop" },
     { id: 4, name: "Anniversary", slug: "anniversary", image: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=400&h=400&fit=crop" },
-    { id: 5, name: "Graduation", slug: "graduation", image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&h=400&fit=crop" },
+    // { id: 5, name: "Graduation", slug: "graduation", image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&h=400&fit=crop" },
     { id: 6, name: "Festival", slug: "festival", image: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=400&h=400&fit=crop" },
     { id: 7, name: "Other", slug: "other", image: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=400&h=400&fit=crop" },
   ];
@@ -758,37 +758,8 @@ function CitySelectionModal({ onSelect }) {
           </motion.p>
         </div>
 
-        {/* SELECT YOUR CITY  */}
 
-        <div className="relative z-10 p-8 md:p-12">
-          <div className="text-center mb-12">
-            <motion.div
-              initial={{ y: -10, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.2 }}
-              className="inline-block px-4 py-1.5 rounded-full bg-red-50 text-red-600 text-xs font-bold uppercase tracking-widest mb-4"
-            >
-              Location Required
-            </motion.div>
-            <motion.h2
-              initial={{ y: -10, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.3 }}
-              className="text-5xl md:text-7xl font-bold text-gray-900 mb-4"
-              style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
-            >
-              Select Your City
-            </motion.h2>
-            <motion.p
-              initial={{ y: -10, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.4 }}
-              className="text-gray-500 text-xl max-w-md mx-auto"
-            >
-              To serve you better, please let us know your location for our catering services.
-            </motion.p>
-          </div>
-        </div>
+
         {/* Modal Body - Scrollable */}
         <div className="relative z-10 flex-1 overflow-y-auto px-4 py-6 md:px-12 custom-scrollbar">
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 md:gap-6">

@@ -72,6 +72,7 @@ const occasions = [
   { id: 3, name: "Corporate", slug: "corporate" },
   { id: 4, name: "Anniversary", slug: "anniversary" },
   { id: 5, name: "Graduation", slug: "graduation" },
+
   { id: 6, name: "Festival", slug: "festival" },
   { id: 7, name: "Other", slug: "other" },
 ];
@@ -89,10 +90,10 @@ export default function OccasionPage({ params }) {
   const [calendarOpen, setCalendarOpen] = React.useState(false);
   const [timePickerOpen, setTimePickerOpen] = React.useState(false);
   const [showSummary, setShowSummary] = React.useState(false);
-  
+
   // Find the occasion
   const occasion = occasions.find((o) => o.slug === slug);
-  
+
   if (!occasion) {
     notFound();
   }
@@ -178,7 +179,7 @@ export default function OccasionPage({ params }) {
                   {occasion.name} Catering
                 </span>
               </motion.div>
-              
+
               <motion.h1
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -188,7 +189,7 @@ export default function OccasionPage({ params }) {
               >
                 {occasion.name} <span className="text-red-700">Packages</span>
               </motion.h1>
-              
+
               <motion.div
                 initial={{ opacity: 0, width: 0 }}
                 animate={{ opacity: 1, width: "100px" }}
@@ -231,12 +232,10 @@ export default function OccasionPage({ params }) {
                       </div>
 
                       <div className="absolute md:top-4 top-2 right-2 md:right-4 z-20">
-                        <div className={`w-8 h-8 rounded-full flex items-center justify-center backdrop-blur-md shadow-lg border-2 ${
-                          item.type === "veg" ? "bg-green-50/90 border-green-500" : "bg-red-50/90 border-red-500"
-                        }`}>
-                          <div className={`w-3 h-3 rounded-full ${
-                            item.type === "veg" ? "bg-green-600" : "bg-red-600"
-                          }`} />
+                        <div className={`w-8 h-8 rounded-full flex items-center justify-center backdrop-blur-md shadow-lg border-2 ${item.type === "veg" ? "bg-green-50/90 border-green-500" : "bg-red-50/90 border-red-500"
+                          }`}>
+                          <div className={`w-3 h-3 rounded-full ${item.type === "veg" ? "bg-green-600" : "bg-red-600"
+                            }`} />
                         </div>
                       </div>
 
@@ -253,17 +252,17 @@ export default function OccasionPage({ params }) {
                             </svg>
                             {item.servingSize} People
                           </div>
-                          
+
                           <h4 className="text-white font-semibold md:font-bold md:text-3xl text-xl mb-1 leading-tight group-hover:text-red-200 transition-colors">
                             {item.name}
                           </h4>
-                          
+
                           <div className="flex items-center justify-between md:mt-4 mt-2">
                             <div className="text-white">
                               <span className="text-sm text-white/60 block uppercase font-bold tracking-tighter">Starting from</span>
                               <span className="md:text-3xl text-xl font-semibold md:font-black">{item.price}</span>
                             </div>
-                            
+
                             <motion.button
                               whileTap={{ scale: 0.95 }}
                               onClick={(e) => {
@@ -356,7 +355,7 @@ export default function OccasionPage({ params }) {
                       <h3 className="text-3xl md:text-4xl font-black text-gray-900 uppercase tracking-tighter">{category}</h3>
                       <div className="h-px bg-gray-100 flex-1" />
                     </div>
-                    
+
                     <div className="grid grid-cols-1 gap-2 md:gap-3">
                       {items.map((foodItem, idx) => (
                         <motion.div
@@ -385,7 +384,7 @@ export default function OccasionPage({ params }) {
 
               {/* Modal Footer */}
               <div className="p-4 md:p-8 border-t border-gray-100 bg-gray-50/50">
-                <button 
+                <button
                   onClick={() => setIsBookingModalOpen(true)}
                   className="w-full bg-red-600 hover:bg-red-700 text-white md:py-4 py-3 px-5 md:px-10 rounded-[0.7rem] md:rounded-[1.5rem] font-bold text-3xl tracking-tight transition-all duration-300 shadow-xl shadow-red-200 flex items-center justify-center gap-3 group"
                 >
@@ -431,7 +430,7 @@ export default function OccasionPage({ params }) {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                   </svg>
                 </button>
-      
+
                 <h2 className="text-4xl font-extrabold text-slate-900">
                   Booking Details
                 </h2>
@@ -439,7 +438,7 @@ export default function OccasionPage({ params }) {
                   Get exact pricing & service availability
                 </p>
               </div>
-      
+
               {/* Content */}
               <div className="space-y-6 px-8 py-6">
                 {/* Service */}
@@ -451,7 +450,7 @@ export default function OccasionPage({ params }) {
                     {occasion.name}
                   </div>
                 </div>
-      
+
                 {/* Date & Time */}
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   <div className="relative">
@@ -460,9 +459,8 @@ export default function OccasionPage({ params }) {
                     </label>
                     <button
                       onClick={() => setCalendarOpen(!calendarOpen)}
-                      className={`w-full rounded-xl border-2 px-4 py-3 text-left transition flex items-center justify-between outline-none ${
-                        !bookingDetails.date && !calendarOpen ? "border-red-200 bg-red-50/30" : "border-slate-200 bg-white"
-                      } focus:border-red-500 focus:ring-2 focus:ring-red-100`}
+                      className={`w-full rounded-xl border-2 px-4 py-3 text-left transition flex items-center justify-between outline-none ${!bookingDetails.date && !calendarOpen ? "border-red-200 bg-red-50/30" : "border-slate-200 bg-white"
+                        } focus:border-red-500 focus:ring-2 focus:ring-red-100`}
                     >
                       <span className={`text-3xl font-bold ${bookingDetails.date ? "text-slate-800" : "text-slate-300"}`}>
                         {bookingDetails.date || "DD / MM / YYYY"}
@@ -484,16 +482,15 @@ export default function OccasionPage({ params }) {
                       )}
                     </AnimatePresence>
                   </div>
-      
+
                   <div className="relative">
                     <label className="mb-1 block text-lg font-semibold uppercase tracking-wide text-slate-400">
                       Event Time
                     </label>
                     <button
                       onClick={() => setTimePickerOpen(!timePickerOpen)}
-                      className={`w-full rounded-xl border-2 px-4 py-3 text-left transition flex items-center justify-between outline-none ${
-                        !bookingDetails.date && !calendarOpen ? "border-red-200 bg-red-50/30" : "border-slate-200 bg-white"
-                      } focus:border-red-500 focus:ring-2 focus:ring-red-100`}
+                      className={`w-full rounded-xl border-2 px-4 py-3 text-left transition flex items-center justify-between outline-none ${!bookingDetails.date && !calendarOpen ? "border-red-200 bg-red-50/30" : "border-slate-200 bg-white"
+                        } focus:border-red-500 focus:ring-2 focus:ring-red-100`}
                     >
                       <span className={`text-3xl font-bold ${bookingDetails.time ? "text-slate-800" : "text-slate-300"}`}>
                         {bookingDetails.time || "e.g. 7:00 PM"}
@@ -516,13 +513,13 @@ export default function OccasionPage({ params }) {
                     </AnimatePresence>
                   </div>
                 </div>
-      
+
                 {/* Guest Count */}
                 <div>
                   <label className="mb-2 block text-xs font-semibold uppercase tracking-wide text-slate-400">
                     Number of Guests (Veg)
                   </label>
-                
+
                   <div className="relative">
                     {/* Selected Value */}
                     <button
@@ -537,7 +534,7 @@ export default function OccasionPage({ params }) {
                           {bookingDetails.vegGuests} People
                         </p>
                       </div>
-                
+
                       <motion.span
                         animate={{ rotate: guestDropdownOpen ? 180 : 0 }}
                         transition={{ duration: 0.25 }}
@@ -548,7 +545,7 @@ export default function OccasionPage({ params }) {
                         </svg>
                       </motion.span>
                     </button>
-                
+
                     {/* Dropdown */}
                     <AnimatePresence>
                       {guestDropdownOpen && (
@@ -568,15 +565,14 @@ export default function OccasionPage({ params }) {
                                   setGuestDropdownOpen(false);
                                 }}
                                 className={`flex w-full items-center justify-between px-6 py-3 text-left text-2xl transition
-                                  ${
-                                    bookingDetails.vegGuests === num
-                                      ? "bg-emerald-50 text-emerald-700 font-bold"
-                                      : "text-slate-700 hover:bg-slate-50"
+                                  ${bookingDetails.vegGuests === num
+                                    ? "bg-emerald-50 text-emerald-700 font-bold"
+                                    : "text-slate-700 hover:bg-slate-50"
                                   }
                                 `}
                               >
                                 <span>{num} Guests</span>
-                
+
                                 {bookingDetails.vegGuests === num && (
                                   <svg
                                     className="h-5 w-5 text-emerald-600"
@@ -595,7 +591,7 @@ export default function OccasionPage({ params }) {
                     </AnimatePresence>
                   </div>
                 </div>
-      
+
                 {/* CTA */}
                 <button
                   onClick={() => {
@@ -604,11 +600,10 @@ export default function OccasionPage({ params }) {
                     }
                   }}
                   disabled={!bookingDetails.date || !bookingDetails.time}
-                  className={`mt-4 flex w-full items-center justify-center rounded-2xl px-6 py-4 text-3xl font-bold text-white shadow-lg transition active:scale-[0.98] ${
-                    bookingDetails.date && bookingDetails.time 
-                      ? "bg-red-600 shadow-red-200 hover:bg-red-700" 
-                      : "bg-slate-300 shadow-none cursor-not-allowed"
-                  }`}
+                  className={`mt-4 flex w-full items-center justify-center rounded-2xl px-6 py-4 text-3xl font-bold text-white shadow-lg transition active:scale-[0.98] ${bookingDetails.date && bookingDetails.time
+                    ? "bg-red-600 shadow-red-200 hover:bg-red-700"
+                    : "bg-slate-300 shadow-none cursor-not-allowed"
+                    }`}
                 >
                   Customize & Check Price
                 </button>
